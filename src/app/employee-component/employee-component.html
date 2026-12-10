@@ -1,1 +1,36 @@
-<p>employee-component works!</p>
+<!--
+/*
+* File: employee-component.html
+* Author: Erős István
+* Copyright: 2026, Erős István
+* Group: Szoft II-E
+* Date: 2026-12-10
+* Github: https://github.com/erosistvan/
+* Licenc: MIT
+*/
+-->
+
+<h2>Dolgozók</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Név</th>
+            <th>Település</th>
+            <th>Fizetés (LTC)</th>
+            <th>Beosztás</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(employee of employeeList(); track employee.id) {
+            <tr>
+                <td>{{employee.id}}</td>
+                <td>{{employee.name}}</td>
+                <td>{{employee.city}}</td>
+                <td>{{employee.salary}}</td>
+                <td>{{employee.positionId}}</td>
+            </tr>
+        }
+    </tbody>
+</table>
