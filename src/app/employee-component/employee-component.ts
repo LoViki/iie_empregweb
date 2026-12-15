@@ -11,6 +11,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { EmployeeService } from '../shared/employee-service';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -51,6 +52,33 @@ export class EmployeeComponent {
   createEmployee() {
     console.log('működik...')
     console.log(this.employeeForm.value)
+    this.employeeService.create(this.employeeForm.value).subscribe({
+      next: (res: any) => {
+        console.log(res)
+        if (res.success) {
+          Swal.fire({
+            title: 'A dolgozó felvétele sikerült',
+            icon: 'success'
+          })
+        } else {
+          Swal.fire({
+            title: 'A dolgozó felvétele sikertelen',
+            icon: 'error'
+          })
+        }
+        this.hiddeModal()
+        this.employeeForm.reset()
+        this.getEmployees()
+      },
+      error: (err) => {
+        console.error(err)
+        Swal.fire({
+          title: 'A dolgozó felvétele sikertelen',
+          icon: 'error'
+        })
+
+      },
+    })
   }
 
   showModal() {
