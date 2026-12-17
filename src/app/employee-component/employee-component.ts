@@ -38,11 +38,11 @@ export class EmployeeComponent {
   }
   getEmployees() {
     this.employeeService.findAll().subscribe({
-      next: (res:any) => {
+      next: (res: any) => {
         console.log(res.data)
         this.employeeList.set(res.data)
       },
-      error: () => {}
+      error: () => { }
     })
   }
 
@@ -87,25 +87,47 @@ export class EmployeeComponent {
   hiddeModal() {
     this.isModalVisible = false
   }
-  
-  editEmployee(){
+
+  editEmployee() {
     console.log('Szerkesztés...')
+    //a master ágon fejlesztettünk ezért annak a 
+    // fejlesztését be kénbe ide olvasztani!!!
   }
 
-  updateEmployee(){ //elküldi a friss adatokat a servernek/Űbackendnek
+  updateEmployee() { //elküldi a friss adatokat a servernek/Űbackendnek
     // nekünk először szerkeszteni kell a dolgozó adatait!!
     console.log('Módosítás...')
   }
 
-  deleteEmployee(id: number){
-    // console.log('Törlés...')
-    // console.log('Azonosító: ', id)
-    this.employeeService.delete(id).subscribe({
-      next: (res) => {
-        console.log(res);
-        this.getEmployees();
-      },
-      error: (err) => {},
-    })
+  deleteEmployee(id: number) {
+    Swal.fire({
+      title: "Biztos vagy benne?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Igen, törlés!",
+      cancelButtonText: "Mégsem" // Ezt mitettük bele
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.employeeService.delete(id).subscribe({
+          next: (res) => {
+            console.log(res);
+            //csak akkor hajtódjon végre, ha sikeres:
+            //csak egy részét akartunk kivenni, de most miondent kivettem
+            Swal.fire({
+              title: "Deleted!",
+              text: "A dolgozó törölve.",
+              icon: "success"
+            });
+            this.getEmployees();
+          },
+          error: (err) => { },
+        })
+
+      }
+    });
   }
+
 }
