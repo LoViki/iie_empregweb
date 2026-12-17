@@ -87,4 +87,25 @@ export class EmployeeComponent {
   hiddeModal() {
     this.isModalVisible = false
   }
+  
+  editEmployee(){
+    console.log('Szerkesztés...')
+  }
+
+  updateEmployee(){ //elküldi a friss adatokat a servernek/Űbackendnek
+    // nekünk először szerkeszteni kell a dolgozó adatait!!
+    console.log('Módosítás...')
+  }
+
+  deleteEmployee(id: number){
+    // console.log('Törlés...')
+    // console.log('Azonosító: ', id)
+    this.employeeService.delete(id).subscribe({
+      next: (res) => {
+        console.log(res);
+        this.getEmployees();
+      },
+      error: (err) => {},
+    })
+  }
 }
