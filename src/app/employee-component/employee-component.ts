@@ -25,6 +25,8 @@ export class EmployeeComponent {
 
   employeeList = signal<any[]>([])
   isModalVisible = false
+  isAddMode = true
+  editingId = 0;
 
   employeeForm = this.builder.group({
     name: [''],
@@ -47,7 +49,13 @@ export class EmployeeComponent {
   }
 
   save() {
-    this.createEmployee()
+    if(this.isAddMode){
+      this.createEmployee()
+    }
+    else{
+      this.updateEmployee()
+    }
+    
   }
   createEmployee() {
     console.log('működik...')
@@ -86,15 +94,37 @@ export class EmployeeComponent {
   }
   hiddeModal() {
     this.isModalVisible = false
+    this.isAddMode = true
+    this.employeeForm.reset()
   }
   
-  editEmployee(){
-    console.log('Szerkesztés...')
+  editEmployee(employee: any){
+    // console.log('Szerkesztés...')
+    // console.log(employee)
+    this.editingId = employee.id
+
+    this.employeeForm.patchValue({
+      name: employee.name,
+      city: employee.city,
+      salary: employee.salary,
+      positionId: employee.positionId
+    })
+
+    this.isAddMode = false
+    this.isModalVisible = true
   }
 
   updateEmployee(){ //elküldi a friss adatokat a servernek/Űbackendnek
     // nekünk először szerkeszteni kell a dolgozó adatait!!
     console.log('Módosítás...')
+    this.employeeService.update(this.employeeForm.value, this.editingId).subscribe({
+      next: (res) => {
+        console.log(res)
+        this.getEmployees()
+        this.hiddeModal()
+      },
+      error: (err) => {},
+    })
   }
 
   deleteEmployee(id: number){
